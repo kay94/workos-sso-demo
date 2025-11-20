@@ -1,133 +1,246 @@
-# python-flask-sso-example
+# WorkOS SSO Flask Application
 
-An example Flask application demonstrating how to use the [WorkOS Python SDK](https://github.com/workos/workos-python) to authenticate users via SSO.
+A Flask application demonstrating Single Sign-On authentication using WorkOS Test Provider.
 
-## Prerequisites
+## Assignment Completion
 
+This application demonstrates:
+-  SSO authentication via WorkOS Test Provider
+-  Display user's **first name** from identity provider
+-  Display user's **last name** from identity provider
+-  Display **organization ID** from WorkOS
+-  **Bonus:** Display organization name (via additional GET request)
+
+---
+
+## Demo Video
+
+**Watch the demo:** [Insert your video link here]
+
+The video demonstrates:
+1. Running the Flask application locally
+2. Clicking "Sign in with Test Provider"
+3. Authenticating via WorkOS Test Provider
+4. Successfully displaying first name, last name, and organization ID
+
+---
+
+## How to Run the App Locally
+
+### Prerequisites
 - Python 3.6+
+- WorkOS account (free at https://workos.com)
 
-## Flask Project Setup
-
-1. Clone the main git repo for these Python example apps using your preferred secure method (HTTPS or SSH).
-
-   ```bash
-   # HTTPS
-   $ git clone https://github.com/workos/python-flask-example-applications.git
-   ```
-
-   or
-
-   ```bash
-   # SSH
-   $ git clone git@github.com:workos/python-flask-example-applications.git
-   ```
-
-2. Navigate to the sso app within the cloned repo.
-
-   ```bash
-   $ cd python-flask-example-applications/python-flask-sso-example
-   ```
-
-3. Create and source a Python virtual environment. You should then see `(env)` at the beginning of your command-line prompt.
-
-   ```bash
-   $ python3 -m venv env
-   $ source env/bin/activate
-   (env) $
-   ```
-
-4. Install the cloned app's dependencies.
-
-   ```bash
-   (env) $ pip install -r requirements.txt
-   ```
-
-5. Obtain and make note of the following values. In the next step, these will be set as environment variables.
-
-   - Your [WorkOS API key](https://dashboard.workos.com/api-keys)
-   - Your [SSO-specific, WorkOS Client ID](https://dashboard.workos.com/configuration)
-
-6. Ensure you're in the root directory for the example app, `python-flask-sso-example/`. Create a `.env` file to securely store the environment variables. Open this file with the Nano text editor. (This file is listed in this repo's `.gitignore` file, so your sensitive information will not be checked into version control.)
-
-   ```bash
-   (env) $ touch .env
-   (env) $ nano .env
-   ```
-
-7. Once the Nano text editor opens, you can directly edit the `.env` file by listing the environment variables:
-
-   ```bash
-   WORKOS_API_KEY=<value found in step 6>
-   WORKOS_CLIENT_ID=<value found in step 6>
-   APP_SECRET_KEY=<any string value you\'d like>
-   ```
-
-   To exit the Nano text editor, type `CTRL + x`. When prompted to "Save modified buffer", type `Y`, then press the `Enter` or `Return` key.
-
-8. Source the environment variables so they are accessible to the operating system.
-
-   ```bash
-   (env) $ source .env
-   ```
-
-   You can ensure the environment variables were set correctly by running the following commands. The output should match the corresponding values.
-
-   ```bash
-   (env) $ echo $WORKOS_API_KEY
-   (env) $ echo $WORKOS_CLIENT_ID
-   ```
-
-9. In `python-flask-sso-example/app.py` change the `CUSTOMER_ORGANIZATION_ID` string value to the organization you will be testing the login for. This can be found in your WorkOS Dashboard.
-
-10. The final setup step is to start the server.
-
+### Step 1: Clone the Repository
 ```bash
-(env) $ flask run
+git clone https://github.com/kay94/workos-sso-demo.git
+cd workos-sso-demo
 ```
 
-If you are using macOS Monterey, port 5000 is not available and you'll need to start the app on a different port with this slightly different command.
-
+### Step 2: Create Virtual Environment
 ```bash
-(env) $ flask run -p 5001
+python3 -m venv env
+source env/bin/activate
 ```
 
-You'll know the server is running when you see no errors in the CLI, and output similar to the following is displayed:
-
+### Step 3: Install Dependencies
 ```bash
-* Tip: There are .env or .flaskenv files present. Do "pip install python-dotenv" to use them.
-* Environment: production
-WARNING: This is a development server. Do not use it in a production deployment.
-Use a production WSGI server instead.
-* Debug mode: off
-* Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)
+pip install -r requirements.txt
 ```
 
-Navigate to `localhost:5000`, or `localhost:5001` depending on which port you launched the server, in your web browser. You should see a "Login" button. If you click this link, you'll be redirected to an HTTP `404` page because we haven't set up SSO yet!
+### Step 4: Get WorkOS Credentials
 
-You can stop the local Flask server for now by entering `CTRL + c` on the command line.
+1. Go to https://dashboard.workos.com
+2. Sign up or log in
+3. Copy your **API Key** from "API Keys" page (starts with `sk_test_`)
+4. Copy your **Client ID** from "Configuration" page (starts with `client_`)
 
-## SSO Setup with WorkOS
+### Step 5: Create .env File
 
-Follow the [SSO authentication flow instructions](https://workos.com/docs/sso/guide/introduction) to set up an SSO connection.
-
-When you get to the step where you provide the `REDIRECT_URI` value, use http://localhost:5000/auth/callback.
-
-If you get stuck, please reach out to us at support@workos.com so we can help.
-
-## Testing the Integration
-
-11. Naviagte to the `python-flask-sso-example` directory. Source the virtual environment we created earlier, if it isn't still activated from the steps above. Start the Flask server locally.
-
+Create a file named `.env` in the project root:
 ```bash
-$ cd ~/Desktop/python-flask-sso-example/
-$ source env/bin/activate
-(env) $ flask run
+touch .env
+nano .env
 ```
 
-Once running, navigate to `localhost:5000`, or `localhost:5001` depending on which port you launched the server, to test out the SSO workflow.
+Add your credentials:
+```
+WORKOS_API_KEY=your_api_key_here
+WORKOS_CLIENT_ID=your_client_id_here
+APP_SECRET_KEY=any-random-string
+```
 
-Hooray!
+**Important:** Replace `your_api_key_here` and `your_client_id_here` with your actual WorkOS credentials.
 
-## Need help?
+Save and exit: `CTRL + X`, `Y`, `Enter`
 
-If you get stuck and aren't able to resolve the issue by reading our API reference or tutorials, you can reach out to us at support@workos.com and we'll lend a hand.
+### Step 6: Load Environment Variables
+```bash
+source .env
+```
+
+Verify:
+```bash
+echo $WORKOS_API_KEY
+echo $WORKOS_CLIENT_ID
+```
+
+### Step 7: Configure Test Organization
+
+The app is already configured to use the Test Organization (`org_test_idp`). No changes needed!
+
+### Step 8: Add Redirect URI to WorkOS Dashboard
+
+1. Go to https://dashboard.workos.com/redirects
+2. Make sure you're in **Staging** environment
+3. Add redirect URI: `http://localhost:5000/auth/callback`
+4. Save
+
+### Step 9: Run the Application
+```bash
+flask run
+```
+
+The app will start at http://localhost:5000
+
+**macOS Monterey users:** If port 5000 is unavailable:
+```bash
+flask run -p 5001
+```
+
+---
+
+## Using the Application
+
+### Step 1: Open the App
+
+Navigate to http://localhost:5000 in your browser
+
+### Step 2: Click Login
+
+Click **"Sign in with Test Provider (SAML)"**
+
+### Step 3: Fill in Test User Info
+
+On the WorkOS Test Provider page, fill in:
+- **First Name:** Your first name
+- **Last Name:** Your last name  
+- **Email:** Must use `@example.com` domain (e.g., `test@example.com`)
+
+**Note:** `example.com` is a testing domain - you don't need a real email address.
+
+### Step 4: View Your Profile
+
+After submitting, you'll see a page displaying:
+-  Your **first name** from the identity provider
+-  Your **last name** from the identity provider
+-  **Organization ID** from WorkOS
+-  **Organization name** (bonus feature)
+- Complete profile data in JSON format
+
+---
+
+## Application Flow
+
+1. User clicks "Sign in with Test Provider"
+2. App generates WorkOS authorization URL with Test Organization ID
+3. User is redirected to WorkOS Test Provider
+4. User enters first name, last name, and email
+5. WorkOS redirects back with authorization code
+6. App exchanges code for user profile
+7. App makes additional GET request to fetch organization name
+8. Profile page displays all user information
+
+---
+
+## Project Structure
+```
+workos-sso-demo/
+├── app.py                      # Main Flask application
+├── templates/
+│   ├── login.html              # Login page
+│   └── login_successful.html   # Profile display page
+├── requirements.txt            # Python dependencies
+├── .env                        # Environment variables (not in repo)
+├── .gitignore                  # Ignores .env and other files
+└── README.md                   # This file
+```
+
+---
+
+## Key Features Implemented
+
+### SSO Authentication
+The app uses WorkOS SSO API to authenticate users via the Test Provider:
+```python
+authorization_url = workos_client.sso.get_authorization_url(
+    redirect_uri=redirect_uri, 
+    organization_id=CUSTOMER_ORGANIZATION_ID
+)
+```
+
+### Profile Display
+After authentication, the app displays user information from the identity provider:
+```python
+profile = workos_client.sso.get_profile_and_token(code).profile
+session["first_name"] = profile.first_name
+session["last_name"] = profile.last_name
+```
+
+### Bonus: Organization Name
+The app makes an additional GET request to fetch the organization name:
+```python
+org = workos_client.organizations.get_organization(profile.organization_id)
+org_name = org.name
+```
+
+---
+
+## Troubleshooting
+
+### "ValueError: WorkOS API key must be provided"
+```bash
+source .env
+echo $WORKOS_API_KEY
+```
+If nothing prints, your `.env` file is not configured correctly.
+
+### 403 Forbidden Error
+- Verify `http://localhost:5000/auth/callback` is in WorkOS Dashboard → Redirects
+- Ensure you're in **Staging** environment (not Production)
+
+### "Profile does not belong to target Organization"
+- Use `@example.com` email domain only
+- Example: `test@example.com`, NOT `test@gmail.com`
+
+### Port Already in Use
+```bash
+flask run -p 5001
+```
+Then update redirect URI to `http://localhost:5001/auth/callback`
+
+---
+
+## Security Notes
+
+ **Important:**
+- `.env` file is NOT committed to version control (contains sensitive API keys)
+- Never hardcode API keys in source code
+- Use environment variables for all credentials
+- Use HTTPS redirect URIs in production
+
+---
+
+## Resources
+
+- **WorkOS Dashboard:** https://dashboard.workos.com
+- **WorkOS SSO Documentation:** https://workos.com/docs/sso
+- **Test Provider Guide:** https://workos.com/docs/sso/test-sso
+- **Support:** support@workos.com
+
+---
+
+**Author:** Khadija Young  
+**Date:** November 2025  
+**Assignment:** WorkOS SSO Implementation# python-flask-sso-example
+
